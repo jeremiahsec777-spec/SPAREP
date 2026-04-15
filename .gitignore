@@ -1,0 +1,17 @@
+# Gradle files
+.gradle/
+build/
+app/build/
+
+# Android Studio files
+*.iml
+.idea/
+local.properties
+.DS_Store
+
+# Build artifacts
+*.apk
+*.aar
+
+# Project specific
+app/src/main/resources/schema.sql.bak
