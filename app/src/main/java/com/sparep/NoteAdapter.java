@@ -1,29 +1,19 @@
 package com.sparep;
 
+import android.text.Html;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import com.sparep.data.Note;
 import java.util.List;
 
 public class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.NoteViewHolder> {
-    private List<NoteData> notes;
+    private List<Note> notes;
 
-    public static class NoteData {
-        public String category;
-        public String content;
-        public String quote;
-
-        public NoteData(String category, String content, String quote) {
-            this.category = category;
-            this.content = content;
-            this.quote = quote;
-        }
-    }
-
-    public NoteAdapter(List<NoteData> notes) {
+    public NoteAdapter(List<Note> notes) {
         this.notes = notes;
     }
 
@@ -36,10 +26,15 @@ public class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.NoteViewHolder
 
     @Override
     public void onBindViewHolder(@NonNull NoteViewHolder holder, int position) {
-        NoteData note = notes.get(position);
-        holder.tvCategory.setText(note.category);
-        holder.tvContent.setText(note.content);
-        holder.tvQuote.setText(note.quote);
+        Note note = notes.get(position);
+        holder.tvCategory.setText(note.category != null ? note.category.toUpperCase() : "GENERAL");
+
+        String content = note.content != null ? note.content : "";
+        // Simple cloze handling for display
+        String styledContent = content.replaceAll("\\[\\[(.*?)\\]\\]", "<font color='#00CED1'><b></b></font>");
+        holder.tvContent.setText(Html.fromHtml(styledContent, Html.FROM_HTML_MODE_LEGACY));
+
+        holder.tvQuote.setText(note.title);
     }
 
     @Override
