@@ -70,11 +70,11 @@ The "Brain Sync": Import logic that handles conflict resolution by comparing upd
 
 [x] SQLite FTS5 Search
 
-[ ] Image Attachment Support
+[x] Image Attachment Support
 
-[ ] 3D Spatial Knowledge Graph
+[x] 3D Spatial Knowledge Graph
 
-[ ] "Burnout Guard" Load Balancing
+[x] "Burnout Guard" Load Balancing
 
 🛡️ License
 Designed for personal use. Local-first. Always.

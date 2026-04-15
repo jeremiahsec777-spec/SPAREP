@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SpaRep Quick-Sort</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "primary-dim": "#00e8ce",
+                "surface-container-highest": "#192540",
+                "on-primary-fixed": "#00443b",
+                "error-dim": "#d7383b",
+                "on-primary-fixed-variant": "#006358",
+                "surface-container-lowest": "#000000",
+                "on-primary": "#006055",
+                "tertiary": "#8796ff",
+                "secondary-fixed-dim": "#ebadff",
+                "surface-bright": "#1f2b49",
+                "inverse-surface": "#faf8ff",
+                "on-error": "#490006",
+                "surface-variant": "#192540",
+                "surface-tint": "#6fffe7",
+                "surface-container-low": "#091328",
+                "on-secondary": "#4c0068",
+                "on-error-container": "#ffa8a3",
+                "on-secondary-fixed": "#580078",
+                "surface": "#060e20",
+                "primary-fixed": "#22f7dc",
+                "secondary-container": "#6e208c",
+                "tertiary-container": "#7384f9",
+                "on-primary-container": "#00574c",
+                "error-container": "#9f0519",
+                "primary": "#6fffe7",
+                "outline": "#6d758c",
+                "surface-container-high": "#141f38",
+                "surface-dim": "#060e20",
+                "secondary-dim": "#ce7eec",
+                "on-tertiary": "#00106c",
+                "tertiary-fixed-dim": "#8e9cff",
+                "error": "#ff716c",
+                "inverse-primary": "#006b5f",
+                "tertiary-fixed": "#9fabff",
+                "secondary-fixed": "#f2c1ff",
+                "primary-fixed-dim": "#00e8ce",
+                "on-tertiary-fixed-variant": "#13289f",
+                "on-tertiary-container": "#000430",
+                "on-tertiary-fixed": "#000b56",
+                "tertiary-dim": "#8796ff",
+                "on-background": "#dee5ff",
+                "background": "#060e20",
+                "primary-container": "#19f4d9",
+                "on-secondary-fixed-variant": "#792c97",
+                "inverse-on-surface": "#4d556b",
+                "on-secondary-container": "#f1bfff",
+                "surface-container": "#0f1930",
+                "on-surface": "#dee5ff",
+                "outline-variant": "#40485d",
+                "on-surface-variant": "#a3aac4",
+                "secondary": "#dd8bfb"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+              },
+              "fontFamily": {
+                "headline": ["Manrope"],
+                "body": ["Plus Jakarta Sans"],
+                "label": ["Plus Jakarta Sans"]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-refraction {
+            box-shadow: inset 0 1px 1px 0 rgba(111, 255, 231, 0.15);
+        }
+        .aura-bio { box-shadow: 0 0 20px -5px rgba(25, 244, 217, 0.4); }
+        .aura-math { box-shadow: 0 0 20px -5px rgba(115, 132, 249, 0.4); }
+        .aura-psych { box-shadow: 0 0 20px -5px rgba(221, 139, 251, 0.4); }
+        .aura-art { box-shadow: 0 0 20px -5px rgba(235, 173, 255, 0.4); }
+        .aura-dev { box-shadow: 0 0 20px -5px rgba(0, 232, 206, 0.4); }
+        .aura-quotes { box-shadow: 0 0 20px -5px rgba(135, 150, 255, 0.4); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30 min-h-screen overflow-hidden">
+<!-- Background Mesh Layer -->
+<div class="fixed inset-0 z-0 pointer-events-none">
+<div class="absolute inset-0 bg-[#060e20]"></div>
+<div class="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-primary-container/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-secondary-container/10 rounded-full blur-[120px]"></div>
+</div>
+<!-- TopAppBar Shell (Shared Component) -->
+<header class="fixed top-0 left-0 w-full z-40 bg-[#060e20]/60 backdrop-blur-xl flex justify-between items-center px-6 h-16 shadow-[0_20px_40px_rgba(6,14,32,0.4)]">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#19f4d9] scale-95 active:scale-90 transition-transform duration-200">menu</button>
+<h1 class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#19f4d9] to-[#00CED1] font-['Manrope'] tracking-tight">SpaRep</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-[#19f4d9]/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a student with a neutral expression, soft studio lighting on a dark blue background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7wYag3rAjqmNWktUs_fX3IBF8DwH07Zl8LRdLYnTBtINjYeoTI_XtZJWSxdxhJIja5GEfSA_kYJlzV1UZg50A3QddJgQ8Y6Q5xFr3ZaSuixmDAGBGqpFPRFM0I7G3LhUg_QDdVcd7s5ccxLAHrRHZFXiRBrM2Z8-MQBoZNuXYGKKBb627plFewZ4fJ0WuSGnnO5RhYQ7NKJsSOtXnOjnYHlmOuavZ9cjWhWW2fmln2Cd9PaOJijcz2VKL0GPcIIAMLncp77y6Gbo"/>
+</div>
+</header>
+<!-- Main Content Context (The App Behind the Overlay) -->
+<main class="pt-24 px-6 pb-24 space-y-8 opacity-40">
+<section>
+<h2 class="text-display-lg font-headline font-bold text-on-surface mb-6 tracking-tight">Your Library</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="p-6 rounded-xl bg-surface-container-low/60 backdrop-blur-lg border border-outline-variant/10 h-48"></div>
+<div class="p-6 rounded-xl bg-surface-container-low/60 backdrop-blur-lg border border-outline-variant/10 h-48"></div>
+</div>
+</section>
+</main>
+<!-- THE OVERLAY: Quick-Sort Bottom Sheet -->
+<div class="fixed inset-0 z-50 flex flex-col justify-end">
+<!-- Backdrop Scrim -->
+<div class="absolute inset-0 bg-surface-dim/80 backdrop-blur-sm"></div>
+<!-- Sheet Container -->
+<div class="relative w-full bg-[#060e20]/40 backdrop-blur-3xl rounded-t-[2.5rem] border-t border-[#19f4d9]/15 shadow-[0_-20px_60px_rgba(0,0,0,0.6)] px-6 pt-3 pb-10 flex flex-col items-center animate-in slide-in-from-bottom duration-500 glass-refraction">
+<!-- Handlebar -->
+<div class="w-12 h-1.5 bg-outline-variant/30 rounded-full mb-8"></div>
+<!-- Header Section -->
+<div class="w-full flex justify-between items-center mb-6">
+<h3 class="font-headline font-extrabold text-xl tracking-tight text-on-surface">Quick Sort</h3>
+<span class="material-symbols-outlined text-outline">close</span>
+</div>
+<!-- Content Preview Card -->
+<div class="w-full p-4 rounded-xl bg-surface-container-highest/50 border border-[#19f4d9]/10 mb-8 flex gap-4 items-start">
+<div class="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-3xl">text_snippet</span>
+</div>
+<div class="space-y-1">
+<p class="text-xs font-label uppercase tracking-widest text-primary font-bold">New Snippet</p>
+<p class="text-sm font-body text-on-surface-variant leading-relaxed line-clamp-2 italic">
+                        "The mitochondria is the powerhouse of the cell, responsible for generating most of the chemical energy needed..."
+                    </p>
+</div>
+</div>
+<!-- Aura Category Grid -->
+<div class="w-full grid grid-cols-3 gap-4 mb-8">
+<!-- Bio Category -->
+<button class="flex flex-col items-center gap-3 p-4 rounded-2xl bg-surface-container-high/40 border border-[#19f4d9]/10 aura-bio group transition-all duration-300 active:scale-90">
+<div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center transition-colors group-hover:bg-primary/40">
+<span class="material-symbols-outlined text-primary">science</span>
+</div>
+<span class="text-xs font-label font-bold tracking-wider text-on-surface">#Bio</span>
+</button>
+<!-- Dev Category -->
+<button class="flex flex-col items-center gap-3 p-4 rounded-2xl bg-surface-container-high/40 border border-primary-dim/10 aura-dev group transition-all duration-300 active:scale-90">
+<div class="w-12 h-12 rounded-full bg-primary-dim/20 flex items-center justify-center transition-colors group-hover:bg-primary-dim/40">
+<span class="material-symbols-outlined text-primary-dim">code</span>
+</div>
+<span class="text-xs font-label font-bold tracking-wider text-on-surface">#Dev</span>
+</button>
+<!-- Math Category -->
+<button class="flex flex-col items-center gap-3 p-4 rounded-2xl bg-surface-container-high/40 border border-tertiary/10 aura-math group transition-all duration-300 active:scale-90">
+<div class="w-12 h-12 rounded-full bg-tertiary/20 flex items-center justify-center transition-colors group-hover:bg-tertiary/40">
+<span class="material-symbols-outlined text-tertiary">calculate</span>
+</div>
+<span class="text-xs font-label font-bold tracking-wider text-on-surface">#Math</span>
+</button>
+<!-- Quotes Category -->
+<button class="flex flex-col items-center gap-3 p-4 rounded-2xl bg-surface-container-high/40 border border-tertiary-fixed/10 aura-quotes group transition-all duration-300 active:scale-90">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed/20 flex items-center justify-center transition-colors group-hover:bg-tertiary-fixed/40">
+<span class="material-symbols-outlined text-tertiary-fixed">format_quote</span>
+</div>
+<span class="text-xs font-label font-bold tracking-wider text-on-surface">#Quotes</span>
+</button>
+<!-- Psych Category -->
+<button class="flex flex-col items-center gap-3 p-4 rounded-2xl bg-surface-container-high/40 border border-secondary/10 aura-psych group transition-all duration-300 active:scale-90">
+<div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center transition-colors group-hover:bg-secondary/40">
+<span class="material-symbols-outlined text-secondary">psychology</span>
+</div>
+<span class="text-xs font-label font-bold tracking-wider text-on-surface">#Psych</span>
+</button>
+<!-- Art Category -->
+<button class="flex flex-col items-center gap-3 p-4 rounded-2xl bg-surface-container-high/40 border border-secondary-fixed/10 aura-art group transition-all duration-300 active:scale-90">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed/20 flex items-center justify-center transition-colors group-hover:bg-secondary-fixed/40">
+<span class="material-symbols-outlined text-secondary-fixed">palette</span>
+</div>
+<span class="text-xs font-label font-bold tracking-wider text-on-surface">#Art</span>
+</button>
+</div>
+<!-- Action Button -->
+<button class="w-full py-4 rounded-full bg-gradient-to-r from-primary to-primary-dim text-on-primary font-headline font-bold text-lg shadow-[0_10px_30px_rgba(111,255,231,0.3)] active:scale-95 transition-transform duration-200">
+                Confirm Assignment
+            </button>
+</div>
+</div>
+<!-- BottomNavBar Shell (Shared Component) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 h-20 pb-safe bg-[#060e20]/40 backdrop-blur-2xl rounded-t-[1.5rem] border-t border-[#19f4d9]/15 shadow-[0_-10px_30px_rgba(6,14,32,0.5)]">
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-70 transition-opacity hover:text-[#19f4d9]">
+<span class="material-symbols-outlined mb-1">explore</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium uppercase tracking-wider">Explore</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-70 transition-opacity hover:text-[#19f4d9]">
+<span class="material-symbols-outlined mb-1">auto_stories</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium uppercase tracking-wider">Library</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#19f4d9] relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-[#19f4d9] after:rounded-full transition-all duration-300 active:scale-95">
+<span class="material-symbols-outlined mb-1">sort</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium uppercase tracking-wider">Quick Sort</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-70 transition-opacity hover:text-[#19f4d9]">
+<span class="material-symbols-outlined mb-1">insights</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium uppercase tracking-wider">Insights</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-70 transition-opacity hover:text-[#19f4d9]">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium uppercase tracking-wider">Settings</span>
+</div>
+</nav>
+</body></html>

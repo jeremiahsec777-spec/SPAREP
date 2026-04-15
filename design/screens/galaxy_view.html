@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Ethereal Scholar - Galaxy View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#6fffe7",
+                    "on-surface": "#dee5ff",
+                    "tertiary-container": "#7384f9",
+                    "secondary-container": "#6e208c",
+                    "tertiary-dim": "#8796ff",
+                    "surface-container-high": "#141f38",
+                    "primary-dim": "#00e8ce",
+                    "surface-container": "#0f1930",
+                    "background": "#060e20",
+                    "on-secondary-container": "#f1bfff",
+                    "on-secondary-fixed": "#580078",
+                    "primary-fixed": "#22f7dc",
+                    "on-primary-fixed": "#00443b",
+                    "surface": "#060e20",
+                    "error": "#ff716c",
+                    "surface-bright": "#1f2b49",
+                    "inverse-surface": "#faf8ff",
+                    "primary-container": "#19f4d9",
+                    "primary": "#6fffe7",
+                    "surface-container-lowest": "#000000",
+                    "on-background": "#dee5ff",
+                    "on-tertiary-fixed": "#000b56",
+                    "on-primary-container": "#00574c",
+                    "inverse-on-surface": "#4d556b",
+                    "secondary": "#dd8bfb",
+                    "tertiary": "#8796ff",
+                    "on-secondary": "#4c0068",
+                    "on-secondary-fixed-variant": "#792c97",
+                    "surface-container-highest": "#192540",
+                    "secondary-dim": "#ce7eec",
+                    "surface-variant": "#192540",
+                    "tertiary-fixed": "#9fabff",
+                    "on-tertiary-container": "#000430",
+                    "on-primary": "#006055",
+                    "error-container": "#9f0519",
+                    "on-tertiary-fixed-variant": "#13289f",
+                    "on-error": "#490006",
+                    "tertiary-fixed-dim": "#8e9cff",
+                    "secondary-fixed": "#f2c1ff",
+                    "on-primary-fixed-variant": "#006358",
+                    "outline": "#6d758c",
+                    "on-surface-variant": "#a3aac4",
+                    "secondary-fixed-dim": "#ebadff",
+                    "surface-dim": "#060e20",
+                    "inverse-primary": "#006b5f",
+                    "outline-variant": "#40485d",
+                    "error-dim": "#d7383b",
+                    "primary-fixed-dim": "#00e8ce",
+                    "on-tertiary": "#00106c",
+                    "surface-container-low": "#091328",
+                    "on-error-container": "#ffa8a3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .nebula-bg {
+            background: radial-gradient(circle at 50% 50%, #192540 0%, #060e20 100%);
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+        }
+        .mesh-overlay {
+            background:
+                radial-gradient(at 0% 0%, rgba(25, 244, 217, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(110, 32, 140, 0.15) 0px, transparent 50%);
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+        }
+        .liquid-glass {
+            backdrop-filter: blur(32px);
+            background: rgba(25, 37, 64, 0.4);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+        .node-glow-cyan {
+            box-shadow: 0 0 30px rgba(25, 244, 217, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+        .node-glow-purple {
+            box-shadow: 0 0 30px rgba(110, 32, 140, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container overflow-hidden h-screen">
+<div class="nebula-bg"></div>
+<div class="mesh-overlay"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#060e20]/60 backdrop-blur-3xl shadow-[0_20px_40px_rgba(6,14,32,0.4)]">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/20">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Stylized 3D avatar of a young scholar with glasses and a thoughtful expression on a dark blue background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArm1rpxFzCfWfeI7n_yVe6uLsGiYjAv7uKjAtuoZ_pR9TMdwMdQKEF4VL43YqguFycG48JzQeMbXrVlrP0fEuNMxj46yLdaosriCr8WfQJiNhz92iw3PMxryIeA35_0T2gwJVxsXzWkJ2gCCw83iL9nzv0ociyCieiklLl9B-FTv6oeoWQSn4s7G0LpS1A4K-LiIthv26C0uHbKD-fHNd3j7iPpu5Q3NYb9k2NqwULnL678owNWvrlqOVosqbd1PqvY5PD9GzpPfA"/>
+</div>
+<h1 class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#19f4d9] to-[#00CED1] font-headline tracking-tight">The Ethereal Scholar</h1>
+</div>
+<div class="flex items-center">
+<button class="p-2 rounded-full hover:bg-white/10 transition-colors text-[#19f4d9] active:scale-95 duration-200">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</header>
+<!-- Galaxy Main Canvas -->
+<main class="relative w-full h-screen flex flex-col items-center justify-center pt-16 pb-24 overflow-hidden">
+<!-- Search Bar Layer -->
+<div class="absolute top-24 z-20 w-full max-w-md px-4">
+<div class="liquid-glass border border-white/10 rounded-full px-6 py-3 flex items-center gap-3 shadow-2xl">
+<span class="material-symbols-outlined text-white/50">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-white/30 w-full text-sm" placeholder="Search the knowledge galaxy..." type="text"/>
+<span class="material-symbols-outlined text-white/50 text-xl">filter_list</span>
+</div>
+</div>
+<!-- 3D Visualization Area (Simulated) -->
+<div class="relative w-full h-full flex items-center justify-center">
+<!-- Connection Lines (SVG) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-40">
+<defs>
+<lineargradient id="lineGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#19f4d9;stop-opacity:0.2"></stop>
+<stop offset="50%" style="stop-color:#19f4d9;stop-opacity:0.8"></stop>
+<stop offset="100%" style="stop-color:#19f4d9;stop-opacity:0.2"></stop>
+</lineargradient>
+</defs>
+<path d="M 400 300 L 600 450" fill="none" stroke="url(#lineGrad)" stroke-width="1.5"></path>
+<path d="M 600 450 L 850 380" fill="none" stroke="url(#lineGrad)" stroke-width="1.5"></path>
+<path d="M 600 450 L 520 600" fill="none" stroke="url(#lineGrad)" stroke-width="1.5"></path>
+<path d="M 850 380 L 1000 500" fill="none" stroke="url(#lineGrad)" stroke-width="1.5"></path>
+<path d="M 400 300 L 300 450" fill="none" stroke="url(#lineGrad)" stroke-width="1.5"></path>
+</svg>
+<!-- Knowledge Nodes -->
+<!-- Central Active Node -->
+<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 group">
+<div class="w-32 h-32 rounded-full bg-gradient-to-br from-primary via-primary-container to-background flex items-center justify-center cursor-pointer node-glow-cyan transition-transform duration-500 hover:scale-110">
+<div class="w-28 h-28 rounded-full liquid-glass border border-white/30 flex flex-col items-center justify-center text-center p-4">
+<span class="text-[10px] uppercase tracking-widest text-primary font-bold mb-1">Current Focus</span>
+<span class="font-headline font-extrabold text-sm leading-tight">Quantum Physics</span>
+</div>
+</div>
+<!-- Mini orbiting info -->
+<div class="absolute -top-4 -right-12 liquid-glass px-3 py-1 rounded-full text-[10px] font-bold text-primary border border-primary/30">
+                    92% Mastered
+                </div>
+</div>
+<!-- Sub Nodes -->
+<div class="absolute top-[30%] left-[35%] group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-gradient-to-br from-white/20 to-transparent liquid-glass border border-white/20 node-glow-cyan flex items-center justify-center transition-all duration-300 group-hover:bg-primary/20">
+<span class="material-symbols-outlined text-white/70">flare</span>
+</div>
+<div class="absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-medium opacity-60 group-hover:opacity-100 transition-opacity">Wave Mechanics</div>
+</div>
+<div class="absolute bottom-[35%] right-[25%] group cursor-pointer">
+<div class="w-20 h-20 rounded-full bg-gradient-to-br from-secondary/40 to-transparent liquid-glass border border-secondary/30 node-glow-purple flex items-center justify-center transition-all duration-300 group-hover:scale-105">
+<span class="material-symbols-outlined text-secondary">psychology</span>
+</div>
+<div class="absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-medium opacity-60">Neural Networks</div>
+</div>
+<div class="absolute top-[20%] right-[30%] group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-white/10 to-transparent liquid-glass border border-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-white/40 text-sm">science</span>
+</div>
+<div class="absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-medium opacity-40">Thermodynamics</div>
+</div>
+<div class="absolute bottom-[20%] left-[30%] group cursor-pointer">
+<div class="w-14 h-14 rounded-full bg-gradient-to-br from-white/10 to-transparent liquid-glass border border-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-white/40 text-sm">architecture</span>
+</div>
+<div class="absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-medium opacity-40">String Theory</div>
+</div>
+</div>
+<!-- Float Control Layer (Zoom/Rotate) -->
+<div class="absolute right-8 top-1/2 -translate-y-1/2 flex flex-col gap-4 z-20">
+<div class="flex flex-col liquid-glass rounded-full p-2 border border-white/10 shadow-xl">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary/20 transition-colors text-white">
+<span class="material-symbols-outlined">add</span>
+</button>
+<div class="h-px bg-white/10 mx-2"></div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary/20 transition-colors text-white">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+<button class="w-14 h-14 liquid-glass flex items-center justify-center rounded-full border border-white/10 shadow-xl text-primary-dim hover:text-primary transition-all active:scale-90">
+<span class="material-symbols-outlined text-3xl">3d_rotation</span>
+</button>
+</div>
+<!-- Selection Detail Card -->
+<div class="absolute bottom-28 z-30 px-6 w-full max-w-lg">
+<div class="liquid-glass p-5 rounded-[2rem] border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex items-center gap-5">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-primary/20 to-transparent flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/10 blur-xl"></div>
+<span class="material-symbols-outlined text-3xl text-primary">auto_stories</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline font-bold text-lg text-white">Photosynthesis</h3>
+<div class="flex items-center gap-2 mt-1">
+<div class="h-1.5 flex-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[92%] rounded-full shadow-[0_0_10px_#19f4d9]"></div>
+</div>
+<span class="text-[11px] font-bold text-primary">92%</span>
+</div>
+<p class="text-[10px] text-white/50 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+                        Last active 2 hours ago • 14 nodes connected
+                    </p>
+</div>
+<button class="w-12 h-12 bg-primary text-on-primary-container rounded-full flex items-center justify-center shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-[#060e20]/40 backdrop-blur-2xl rounded-t-[1.5rem] border-t-[1.5px] border-white/15 shadow-[0_-10px_30px_rgba(25,244,217,0.1)]">
+<!-- Galaxy Tab (Active) -->
+<a class="flex flex-col items-center justify-center bg-gradient-to-b from-[#19f4d9]/20 to-transparent text-[#19f4d9] rounded-2xl p-2 transition-all Active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">language</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium">Galaxy</span>
+</a>
+<!-- Library Tab -->
+<a class="flex flex-col items-center justify-center text-white/50 p-2 hover:text-[#19f4d9] transition-all" href="#">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium">Library</span>
+</a>
+<!-- Quests Tab -->
+<a class="flex flex-col items-center justify-center text-white/50 p-2 hover:text-[#19f4d9] transition-all" href="#">
+<span class="material-symbols-outlined">flare</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium">Quests</span>
+</a>
+<!-- Profile Tab -->
+<a class="flex flex-col items-center justify-center text-white/50 p-2 hover:text-[#19f4d9] transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium">Profile</span>
+</a>
+</nav>
+</body></html>
